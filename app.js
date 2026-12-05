@@ -104,7 +104,37 @@ const app = createApp({
           image: "images/food.jpg",
         },
       ],
+
+      // stores the selected sorting attribute
+      sortType: "subject",
+
+      // controls if lessons are sorted in ascending order
+      isAscending: true,
     };
+  },
+
+  computed: {
+    // sorts lessons according to selected attribute and order
+    sortedLessons() {
+      // creates a copy without changing original lessons array
+      return [...this.lessons].sort((a, b) => {
+        // gets the values of selected sorting attribute
+        let first = a[this.sortType];
+        let second = b[this.sortType];
+
+        // compares values based on selected order
+        if (first < second) {
+          return this.isAscending ? -1 : 1;
+        }
+
+        if (first > second) {
+          return this.isAscending ? 1 : -1;
+        }
+
+        // keeps order unchanged when values are equal
+        return 0;
+      });
+    },
   },
 
   methods: {
@@ -118,7 +148,6 @@ const app = createApp({
     // changes between shopping art and acivities page
     // function is called when user clicks buy lessons
     toggleCart() {
-
       // stops cart from working when empt
       if (this.cart.length === 0) {
         return;
@@ -127,12 +156,10 @@ const app = createApp({
       if (this.currentPage === "cart") {
         // returns user tp acitivities page
         this.currentPage = "activities";
-
       } else {
         // opens cart
         this.currentPage = "cart";
       }
-  
     },
 
     // adds one available lesson space tot he shopping cart
@@ -148,16 +175,13 @@ const app = createApp({
     },
 
     // removes 1 lesson space from shopping cart
-    // index identifies the position of the selected cart item 
+    // index identifies the position of the selected cart item
     removeFromCart(index) {
-
       // gets id of the removed lesson
       const lessonId = this.cart[index];
 
       // finds the matching lesson in lesson array
-      const lesson = this.lessons.find(
-        lesson => lesson.id === lessonId
-      );
+      const lesson = this.lessons.find((lesson) => lesson.id === lessonId);
       // removes one item from cart array
       this.cart.splice(index, 1);
 

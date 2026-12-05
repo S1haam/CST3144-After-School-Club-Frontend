@@ -126,6 +126,40 @@ body {
 }
 
 
+/* SORTING OPTIONS */
+
+/* positions
+ sorting options inside a white container */
+.sort-options {
+  background-color: white;
+  border-radius: 23px;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* styles the sorting labels */
+.sort-options label {
+  font-size: 17px;
+  font-weight: bold;
+  color: #112b57;
+}
+
+/* styles the sorting dropdown menus */
+.sort-options select {
+  background-color: #e5f2fc;
+  color: #112b57;
+  border: 1px solid #112b57;
+  border-radius: 15px;
+  padding: 11px 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
 /* LESSON CARDS */
 
 /* displays lesson cards in a vertical list */
@@ -186,7 +220,7 @@ body {
 
 /* ADD TO CART BUTTONS */
 
-/* styles the add to cart button on each lesson */
+/*  the add to cart button on each lesson */
 .lesson-card button {
   background-color: #112b57;
   color: white;
@@ -198,9 +232,9 @@ body {
   flex-shrink: 0;
 }
 
-/* changes the button colour when hovered over */
+/* changes button colour when hovered  */
 .lesson-card button:hover:not(:disabled) {
-  background-color: #3266a8;
+  background-color: #3063a7;
 }
 
 /* makes the button appear inactive when no spaces remain */
@@ -208,3 +242,76 @@ body {
   background-color: #aabbd0;
   cursor: not-allowed;
 }
+
+/* SHOPPING CART */
+
+/* adds spacing around the shopping  page */
+.cart-page {
+  padding: 35px 45px;
+}
+
+/* shopping cart heading */
+.cart-page h2 {
+  text-align: center;
+  font-size: 36px;
+  color: #112b57;
+  margin: 20px 0 35px;
+}
+
+/* continue shopping button */
+.cart-page > button {
+  background-color: #112b57;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 26px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+/* changes button colour when hover */
+.cart-page > button:hover {
+  background-color: #3266a8;
+}
+
+
+/* SHOPPING CART ITEMS */
+
+/* displays each selected lesson in a white card */
+.cart-item {
+  background-color: white;
+  border-radius: 23px;
+  padding: 20px 25px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 5px 14px rgba(17, 43, 87, 0.13);
+}
+
+/* the name of each selected lesson */
+.cart-item p {
+  font-size: 20px;
+  font-weight: bold;
+  color: #112b57;
+  margin: 0;
+}
+
+/* the remove button */
+.cart-item button {
+  background-color: #112b57;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* changes the remove button colour when hovered */
+.cart-item button:hover {
+  background-color: #3266a8;
+}
+
