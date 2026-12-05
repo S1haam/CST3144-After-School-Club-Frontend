@@ -48,31 +48,32 @@
 
         <h2>ALL ACTIVITIES</h2>
 
-
         <!-- allows the user to choose how lessons are sorted -->
-<div class="sort-options">
+        <div class="sort-options">
+          <!-- selects the attribute used for sorting -->
+          <label for="sortType">Sort By:</label>
+          <select id="sortType" v-model="sortType">
+            <option value="subject">Subject</option>
+            <option value="location">Location</option>
+            <option value="price">Price</option>
+            <option value="spaces">Available Spaces</option>
+          </select>
 
-  <!-- selects the attribute used for sorting -->
-  <label for="sortType">Sort By:</label>
-  <select id="sortType" v-model="sortType">
-    <option value="subject">Subject</option>
-    <option value="location">Location</option>
-    <option value="price">Price</option>
-    <option value="spaces">Available Spaces</option>
-  </select>
-
-  <!-- selects the direction of sorting -->
-  <label for="sortOrder">Order:</label>
-  <select id="sortOrder" v-model="isAscending">
-    <option :value="true">Ascending</option>
-    <option :value="false">Descending</option>
-  </select>
-
-</div>
+          <!-- selects the direction of sorting -->
+          <label for="sortOrder">Order:</label>
+          <select id="sortOrder" v-model="isAscending">
+            <option :value="true">Ascending</option>
+            <option :value="false">Descending</option>
+          </select>
+        </div>
         <!-- displays all ten lessons -->
         <div class="lesson-grid">
           <!-- creates one card for each lesson -->
-          <div class="lesson-card" v-for="lesson in sortedLessons" :key="lesson.id">
+          <div
+            class="lesson-card"
+            v-for="lesson in sortedLessons"
+            :key="lesson.id"
+          >
             <!-- displays the correct lesson image -->
             <img
               class="lesson-image"
@@ -116,6 +117,42 @@
 
           <!-- removes 1 lesson space from the shopping cart -->
           <button v-on:click="removeFromCart(index)">Remove</button>
+        </div>
+
+        <!-- displays checkout section on shopping cart page -->
+        <div class="checkout-form">
+          <h3>CHECKOUT DETAILS</h3>
+
+          <!-- collects customer's name -->
+          <label for="customerName">Name:</label>
+          <input
+            id="customerName"
+            type="text"
+            v-model="customerName"
+            placeholder="Enter your name"
+          />
+
+          <!-- displays a message when the name has invalid characters -->
+          <p class="error-message" v-if="customerName !== '' && !validName">
+            Please enter a name containing letters only.
+          </p>
+
+          <!-- collects customers phone number -->
+          <label for="customerPhone">Phone Number:</label>
+          <input
+            id="customerPhone"
+            type="tel"
+            v-model="customerPhone"
+            placeholder="Enter your phone number"
+          />
+
+          <!-- displays an error when phone number is invalid -->
+          <p class="error-message" v-if="customerPhone !== '' && !validPhone">
+            Please enter a valid 11 digit phone number.
+          </p>
+
+          <!-- disables checkout until details are valid -->
+          <button :disabled="!canCheckout">Checkout</button>
         </div>
 
         <!--returns the user to activities page  -->

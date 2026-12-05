@@ -125,7 +125,6 @@ body {
   background-color: #3266a8;
 }
 
-
 /* SORTING OPTIONS */
 
 /* positions
@@ -158,7 +157,6 @@ body {
   font-size: 16px;
   cursor: pointer;
 }
-
 
 /* LESSON CARDS */
 
@@ -217,7 +215,6 @@ body {
   font-size: 16px;
 }
 
-
 /* ADD TO CART BUTTONS */
 
 /*  the add to cart button on each lesson */
@@ -275,7 +272,6 @@ body {
   background-color: #3266a8;
 }
 
-
 /* SHOPPING CART ITEMS */
 
 /* displays each selected lesson in a white card */
@@ -315,3 +311,66 @@ body {
   background-color: #3266a8;
 }
 
+/* CHECKOUT FORM */
+
+/* creates a white container for checkout details */
+.checkout-form {
+  background-color: white;
+  border-radius: 23px;
+  padding: 30px;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* styles checkout heading */
+.checkout-form h3 {
+  color: #112b57;
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+/* styles customer detail labels */
+.checkout-form label {
+  color: #112b57;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* styles customer input fields */
+.checkout-form input {
+  background-color: #e5f2fc;
+  border: 1px solid #112b57;
+  border-radius: 15px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+/* styles checkout button */
+.checkout-form button {
+  background-color: #112b57;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* changes button colour when hover*/
+.checkout-form button:hover:not(:disabled) {
+  background-color: #3266a8;
+}
+
+/*  shows when checkout is unavailable visualy */
+.checkout-form button:disabled {
+  background-color: #aabbd0;
+  cursor: not-allowed;
+}
+/* styles the checkout validation messages */
+.error-message {
+  color: #c62828;
+  font-size: 14px;
+  margin: 0;
+}

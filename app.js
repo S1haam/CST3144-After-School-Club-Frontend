@@ -105,11 +105,17 @@ const app = createApp({
         },
       ],
 
-      // stores the selected sorting attribute
+      // stores selected sorting attribute
       sortType: "subject",
 
       // controls if lessons are sorted in ascending order
       isAscending: true,
+
+      // stores name entered by customer
+      customerName: "",
+
+      // stores phone number entered by the customer
+      customerPhone: "",
     };
   },
 
@@ -134,6 +140,21 @@ const app = createApp({
         // keeps order unchanged when values are equal
         return 0;
       });
+    },
+
+    // checks that customer name contains letters only
+    validName() {
+      return /^[a-zA-Z]+$/.test(this.customerName);
+    },
+
+    // checks that the phone number contains exactly 11 digits
+    validPhone() {
+      return /^[0-9]{11}$/.test(this.customerPhone);
+    },
+
+    // checks if the customer can move on to checkout
+    canCheckout() {
+      return this.validName && this.validPhone && this.cart.length > 0;
     },
   },
 
