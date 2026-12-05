@@ -151,10 +151,15 @@
             Please enter a valid 11 digit phone number.
           </p>
 
+          <!-- submits the order when customer details are valid -->
           <!-- disables checkout until details are valid -->
-          <button :disabled="!canCheckout">Checkout</button>
-        </div>
+          <button v-on:click="submitOrder()" :disabled="!canCheckout">
+            Checkout
+          </button>
 
+          <!-- displays the order confirmation message -->
+          <p class="order-message" v-if="orderMessage">{{ orderMessage }}</p>
+        </div>
         <!--returns the user to activities page  -->
         <button v-on:click="changePage('activities')">Continue Shopping</button>
       </main>

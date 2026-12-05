@@ -374,3 +374,15 @@ body {
   font-size: 14px;
   margin: 0;
 }
+
+/* ORDER CONFIRMATION */
+
+/* styles the order confirmation message */
+.order-message {
+  background-color: #e5f2fc;
+  color: #112b57;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+}

@@ -116,6 +116,9 @@ const app = createApp({
 
       // stores phone number entered by the customer
       customerPhone: "",
+
+      // stores the order confirmation message
+      orderMessage: "",
     };
   },
 
@@ -183,14 +186,18 @@ const app = createApp({
       }
     },
 
-    // adds one available lesson space tot he shopping cart
-    // lesson is object chosen by user
+    // adds one available lesson space to the shopping cart
+    // lesson is the object chosen by the user
     addToCart(lesson) {
       // checks lesson has available spaces
       if (lesson.spaces > 0) {
+        // clears the previous order confirmation message
+        this.orderMessage = "";
+
         // stores selected lesson id in cart array
         this.cart.push(lesson.id);
-        // reduces the remaining avaiblabilty by 1
+
+        // reduces the remaining availability by 1
         lesson.spaces--;
       }
     },
@@ -210,6 +217,24 @@ const app = createApp({
       if (lesson) {
         lesson.spaces++;
       }
+    },
+
+    // handles checkout when customer details are valid
+    submitOrder() {
+      // prevents checkout when details are invalid
+      if (!this.canCheckout) {
+        return;
+      }
+
+      // displays a temporary order confirmation
+      this.orderMessage = "Thank you! Your order has been confirmed.";
+
+      // empties the shopping cart
+      this.cart = [];
+
+      // clears the customer details
+      this.customerName = "";
+      this.customerPhone = "";
     },
   },
 });
