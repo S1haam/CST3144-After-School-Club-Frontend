@@ -96,9 +96,11 @@
 
             <!-- adds one lesson space to the shopping cart -->
             <!-- the button is disabled when no spaces remain -->
+            <!-- adds one lesson space to the shopping cart -->
+            <!-- disables the button when no spaces remain -->
             <button
               v-on:click="addToCart(lesson)"
-              :disabled="lesson.spaces === 0"
+              :disabled="!canAddToCart(lesson)"
             >
               Add to Cart
             </button>
@@ -110,13 +112,19 @@
       <main v-else-if="currentPage === 'cart'" class="cart-page">
         <h2>YOUR SHOPPING CART</h2>
 
-        <!-- displays each selected lesson in the shopping cart -->
-        <div class="cart-item" v-for="(lessonId, index) in cart" :key="index">
-          <!-- displays the subject of the selected lesson -->
-          <p>{{ lessons.find(lesson => lesson.id === lessonId).subject }}</p>
+        <!-- displays the quantity of each selected lesson -->
+        <div v-for="lesson in lessons" :key="lesson.id">
+          <!-- only displays lessons that have been added to the cart -->
+          <div class="cart-item" v-if="countLesson(lesson.id) > 0">
+            <!-- displays the lesson subject and quantity -->
+            <div class="cart-item-info">
+              <p>{{ lesson.subject }}</p>
+              <span>Quantity: {{ countLesson(lesson.id) }}</span>
+            </div>
 
-          <!-- removes 1 lesson space from the shopping cart -->
-          <button v-on:click="removeFromCart(index)">Remove</button>
+            <!-- removes one space of the selected lesson -->
+            <button v-on:click="removeFromCart(lesson.id)">Remove</button>
+          </div>
         </div>
 
         <!-- displays checkout section on shopping cart page -->

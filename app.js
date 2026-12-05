@@ -186,11 +186,16 @@ const app = createApp({
       }
     },
 
+    // checks whether the selected lesson has available spaces
+    canAddToCart(lesson) {
+      return lesson.spaces > 0;
+    },
+
     // adds one available lesson space to the shopping cart
     // lesson is the object chosen by the user
     addToCart(lesson) {
       // checks lesson has available spaces
-      if (lesson.spaces > 0) {
+      if (this.canAddToCart(lesson)) {
         // clears the previous order confirmation message
         this.orderMessage = "";
 
@@ -202,18 +207,38 @@ const app = createApp({
       }
     },
 
-    // removes 1 lesson space from shopping cart
-    // index identifies the position of the selected cart item
-    removeFromCart(index) {
-      // gets id of the removed lesson
-      const lessonId = this.cart[index];
+    // counts how many spaces of a selected lesson are in the cart
+    countLesson(lessonId) {
+      let count = 0;
 
-      // finds the matching lesson in lesson array
+      // checks each lesson id stored in the cart
+      for (let id of this.cart) {
+        // increases the count when the lesson ids match
+        if (id === lessonId) {
+          count++;
+        }
+      }
+
+      return count;
+    },
+
+    // removes one space of the selected lesson from the cart
+    removeFromCart(lessonId) {
+      // finds the position of the first matching lesson id
+      const index = this.cart.indexOf(lessonId);
+
+      // prevents removal if the lesson is not in the cart
+      if (index === -1) {
+        return;
+      }
+
+      // finds the matching lesson in the lessons array
       const lesson = this.lessons.find((lesson) => lesson.id === lessonId);
-      // removes one item from cart array
+
+      // removes one copy of the lesson id from the cart
       this.cart.splice(index, 1);
 
-      // restores one available space to matching lesson
+      // restores one available space to the matching lesson
       if (lesson) {
         lesson.spaces++;
       }

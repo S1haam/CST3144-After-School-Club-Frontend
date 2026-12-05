@@ -311,6 +311,19 @@ body {
   background-color: #3266a8;
 }
 
+/* positions the lesson name and quantity vertically */
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* styles the quantity of each selected lesson */
+.cart-item-info span {
+  font-size: 16px;
+  color: #112b57;
+}
+
 /* CHECKOUT FORM */
 
 /* creates a white container for checkout details */
