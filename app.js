@@ -169,6 +169,32 @@ const app = createApp({
       }
     },
 
+    // updates remaining lesson spaces in mongodb
+    async updateLesson(lesson) {
+      // stores updated number of available spaces
+      const updateBody = {
+        spaces: lesson.spaces,
+      };
+
+      // identifies the lesson using its mongodb document id
+      const url = "http://localhost:3000/lessons/" + lesson._id;
+
+      // defines how the updated lesson data is sent
+      const options = {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updateBody),
+      };
+
+      // sends the put request to backend
+      let response = await fetch(url, options);
+
+      // returns the response from backend
+      return response;
+    },
+
     // handles checkout when customer details are valid
     async submitOrder() {
       // prevents checkout when details are invalid
@@ -202,6 +228,22 @@ const app = createApp({
       if (!response.ok) {
         this.orderMessage = "Unable to submit order. Please try again.";
         return;
+      }
+
+      // checks each lesson to identify purchased lessons
+      for (let lesson of this.lessons) {
+        // only updates lessons included in the shopping cart
+        if (this.countLesson(lesson.id) > 0) {
+          // updates the remaining spaces in mongodb
+          let updateResponse = await this.updateLesson(lesson);
+
+          // prevents confirmation if the lesson update fails
+          if (!updateResponse.ok) {
+            this.orderMessage =
+              "Order saved but lesson availability could not be updated.";
+            return;
+          }
+        }
       }
 
       // displays a temporary order confirmation
