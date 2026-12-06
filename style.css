@@ -101,7 +101,15 @@ body {
   padding: 30px 45px;
 }
 
-/* styles the all activities heading */
+/* positions the back to home button and search bar on the same row */
+.activities-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* all activities heading */
 .activities-page h2 {
   text-align: center;
   font-size: 36px;
@@ -109,8 +117,8 @@ body {
   margin: 25px 0 30px;
 }
 
-/* styles the back to home button */
-.activities-page > button {
+/* the back to home button */
+.activities-top > button {
   background-color: #112b57;
   color: white;
   border: none;
@@ -120,9 +128,28 @@ body {
   cursor: pointer;
 }
 
-/* changes the button colour when hovered over */
-.activities-page > button:hover {
+/* changes button colour when hovered */
+.activities-top > button:hover {
   background-color: #3266a8;
+}
+
+/* lesson search bar */
+.search-bar {
+  width: 350px;
+  background-color: white;
+  color: #112b57;
+  border: 1px solid #112b57;
+  border-radius: 30px;
+  padding: 13px 20px;
+  font-size: 16px;
+}
+
+/* styles the message when no lessons match */
+.no-results {
+  text-align: center;
+  color: #112b57;
+  font-size: 18px;
+  padding: 25px;
 }
 
 /* SORTING OPTIONS */

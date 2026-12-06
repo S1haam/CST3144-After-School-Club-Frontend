@@ -43,8 +43,20 @@
 
       <!-- activities page -->
       <main v-else-if="currentPage === 'activities'" class="activities-page">
-        <!-- returns to the homepage -->
-        <button v-on:click="changePage('home')">Back to Home</button>
+        <!-- the back to home button and search bar -->
+        <div class="activities-top">
+          <button v-on:click="changePage('home')">Back to Home</button>
+
+          <!-- allows the user to search for lessons -->
+          <input
+            class="search-bar"
+            type="text"
+            v-model="searchTerm"
+            v-on:input="searchLessons()"
+            placeholder="Search lessons..."
+            aria-label="Search lessons"
+          />
+        </div>
 
         <h2>ALL ACTIVITIES</h2>
 
@@ -83,6 +95,12 @@
             </option>
           </select>
         </div>
+
+        <!-- displays a message when no lessons match the user's selections -->
+        <p class="no-results" v-if="sortedLessons.length === 0">
+          No lessons found, try again.
+        </p>
+
         <!-- displays all ten lessons -->
         <div class="lesson-grid">
           <!-- creates one card for each lesson -->

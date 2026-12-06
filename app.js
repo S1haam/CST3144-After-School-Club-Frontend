@@ -24,6 +24,12 @@ const app = createApp({
       // stores the teacher selected by the user
       selectedTeacher: "",
 
+      // stores search term entered by the user
+      searchTerm: "",
+
+      // stores ids of lessons returned by the backend search
+      searchResults: [],
+
       // stores name entered by customer
       customerName: "",
 
@@ -62,6 +68,13 @@ const app = createApp({
       // creates a copy without changing the original lessons array
       let displayedLessons = [...this.lessons];
 
+      // checks whether the user has entered a search term
+      if (this.searchTerm.trim() !== "") {
+        // keeps only lessons returned by the backend search
+        displayedLessons = displayedLessons.filter((lesson) => {
+          return this.searchResults.includes(lesson.id);
+        });
+      }
       // checks whether the user has selected a teacher
       if (this.selectedTeacher !== "") {
         // keeps only lessons taught by the selected teacher
@@ -120,6 +133,40 @@ const app = createApp({
 
       // converts the json response and updates the lessons array
       this.lessons = await response.json();
+    },
+
+    // retrieves matching lessons from the backend
+    async searchLessons() {
+      // stores the current search term without not needed spaces
+      let term = this.searchTerm.trim();
+
+      // clears search results when the search bar is empty
+      if (term === "") {
+        this.searchResults = [];
+        return;
+      }
+
+      // creates the url using the entered search term
+      const url = "http://localhost:3000/search/" + encodeURIComponent(term);
+
+      // sends a get request to the backend
+      let response = await fetch(url);
+
+      // converts the response into lesson data
+      let results = await response.json();
+
+      // prevents an older search from replacing newer results
+      if (term !== this.searchTerm.trim()) {
+        return;
+      }
+
+      // clears previous search results
+      this.searchResults = [];
+
+      // stores the ids of matching lessons
+      for (let lesson of results) {
+        this.searchResults.push(lesson.id);
+      }
     },
 
     // changes the page displayed by the application
