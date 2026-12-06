@@ -170,9 +170,37 @@ const app = createApp({
     },
 
     // handles checkout when customer details are valid
-    submitOrder() {
+    async submitOrder() {
       // prevents checkout when details are invalid
       if (!this.canCheckout) {
+        return;
+      }
+
+      // stores the customer details and selected lessons
+      const order = {
+        name: this.customerName,
+        phone: this.customerPhone,
+        cart: this.cart,
+        spaces: this.cart.length,
+      };
+      // stores backend order route
+      const url = "http://localhost:3000/orders";
+
+      // defines how order is sent to the backend
+      const options = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(order),
+      };
+
+      // sends order to the backend
+      let response = await fetch(url, options);
+
+      // prevents confirmation if the server returns an error
+      if (!response.ok) {
+        this.orderMessage = "Unable to submit order. Please try again.";
         return;
       }
 
