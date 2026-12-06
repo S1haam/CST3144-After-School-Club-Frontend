@@ -21,6 +21,9 @@ const app = createApp({
       // controls if lessons are sorted in ascending order
       isAscending: true,
 
+      // stores the teacher selected by the user
+      selectedTeacher: "",
+
       // stores name entered by customer
       customerName: "",
 
@@ -36,10 +39,42 @@ const app = createApp({
     this.fetchData();
   },
   computed: {
-    // sorts lessons according to selected attribute and order
+    // creates a list of teachers without repeating names
+    teacherNames() {
+      let teachers = [];
+
+      // checks the teacher assigned to each lesson
+      for (let lesson of this.lessons) {
+        let fullName = lesson.teacherFirstName + " " + lesson.teacherLastName;
+
+        // only adds the teacher if they are not already listed
+        if (!teachers.includes(fullName)) {
+          teachers.push(fullName);
+        }
+      }
+
+      // returns list of teachers
+      return teachers;
+    },
+
+    // filters and sorts lessons according to the user's selections
     sortedLessons() {
-      // creates a copy without changing original lessons array
-      return [...this.lessons].sort((a, b) => {
+      // creates a copy without changing the original lessons array
+      let displayedLessons = [...this.lessons];
+
+      // checks whether the user has selected a teacher
+      if (this.selectedTeacher !== "") {
+        // keeps only lessons taught by the selected teacher
+        displayedLessons = displayedLessons.filter((lesson) => {
+          return (
+            lesson.teacherFirstName + " " + lesson.teacherLastName ===
+            this.selectedTeacher
+          );
+        });
+      }
+
+      // sorts the lessons according to the selected attribute and order
+      return displayedLessons.sort((a, b) => {
         // gets the values of selected sorting attribute
         let first = a[this.sortType];
         let second = b[this.sortType];

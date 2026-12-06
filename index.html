@@ -65,6 +65,23 @@
             <option :value="true">Ascending</option>
             <option :value="false">Descending</option>
           </select>
+
+          <!-- allows the user to select a teacher -->
+          <label for="selectedTeacher">Teacher:</label>
+
+          <select id="selectedTeacher" v-model="selectedTeacher">
+            <!-- displays all lessons when no teacher is selected -->
+            <option value="">All Teachers</option>
+
+            <!-- displays each teacher retrieved from the lesson data -->
+            <option
+              v-for="teacher in teacherNames"
+              :key="teacher"
+              :value="teacher"
+            >
+              {{ teacher }}
+            </option>
+          </select>
         </div>
         <!-- displays all ten lessons -->
         <div class="lesson-grid">
@@ -89,6 +106,12 @@
 
               <p>Location: {{ lesson.location }}</p>
 
+              <!-- displays the teacher assigned to the lesson -->
+              <p>
+                Teacher: {{ lesson.teacherFirstName }} {{ lesson.teacherLastName
+                }}
+              </p>
+
               <p>Price: £{{ lesson.price }}</p>
 
               <p>Available Spaces: {{ lesson.spaces }}</p>
@@ -96,7 +119,7 @@
 
             <!-- adds one lesson space to the shopping cart -->
             <!-- the button is disabled when no spaces remain -->
-           <button
+            <button
               v-on:click="addToCart(lesson)"
               :disabled="!canAddToCart(lesson)"
             >
@@ -118,6 +141,11 @@
             <div class="cart-item-info">
               <p>{{ lesson.subject }}</p>
               <span>Quantity: {{ countLesson(lesson.id) }}</span>
+              <!-- displays the teacher of the purchased lesson -->
+              <span
+                >Teacher: {{ lesson.teacherFirstName }} {{
+                lesson.teacherLastName }}</span
+              >
             </div>
 
             <!-- removes one space of the selected lesson -->
