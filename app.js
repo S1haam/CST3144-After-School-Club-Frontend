@@ -78,7 +78,7 @@ const app = createApp({
     // retrieves lesson data from the backend server
     async fetchData() {
       // stores the backend server address
-      const url = "http://localhost:3000/";
+      const url = "http://localhost:3000/lessons";
 
       // sends a get request to retrieve the lessons
       let response = await fetch(url);
