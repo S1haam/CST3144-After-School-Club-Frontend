@@ -12,98 +12,8 @@ const app = createApp({
       // each id represents one space purchased
       cart: [],
 
-      // stores the ten after-school lessons
-      lessons: [
-        {
-          id: 1,
-          subject: "Mathematics",
-          location: "Edmonton Green",
-          price: 25,
-          spaces: 5,
-          image: "images/mathematics.jpg",
-        },
-
-        {
-          id: 2,
-          subject: "English",
-          location: "Enfield Town",
-          price: 10,
-          spaces: 5,
-          image: "images/english.jpg",
-        },
-
-        {
-          id: 3,
-          subject: "Science",
-          location: "Waltham Cross",
-          price: 25,
-          spaces: 5,
-          image: "images/science.jpg",
-        },
-
-        {
-          id: 4,
-          subject: "ICT",
-          location: "Hertfordshire",
-          price: 25,
-          spaces: 5,
-          image: "images/ict.jpg",
-        },
-
-        {
-          id: 5,
-          subject: "PE",
-          location: "Cheshunt",
-          price: 10,
-          spaces: 5,
-          image: "images/pe.jpg",
-        },
-
-        {
-          id: 6,
-          subject: "Drama",
-          location: "Edmonton Green",
-          price: 10,
-          spaces: 5,
-          image: "images/drama.jpg",
-        },
-
-        {
-          id: 7,
-          subject: "French",
-          location: "Enfield Town",
-          price: 10,
-          spaces: 5,
-          image: "images/french.jpg",
-        },
-
-        {
-          id: 8,
-          subject: "British Sign Language",
-          location: "Waltham Cross",
-          price: 10,
-          spaces: 5,
-          image: "images/bsl.jpg",
-        },
-
-        {
-          id: 9,
-          subject: "Art",
-          location: "Hertfordshire",
-          price: 10,
-          spaces: 5,
-          image: "images/art.jpg",
-        },
-
-        {
-          id: 10,
-          subject: "Food Tech",
-          location: "Cheshunt",
-          price: 15,
-          spaces: 5,
-          image: "images/food.jpg",
-        },
-      ],
+      // stores lessons from backend server
+      lessons: [],
 
       // stores selected sorting attribute
       sortType: "subject",
@@ -121,7 +31,10 @@ const app = createApp({
       orderMessage: "",
     };
   },
-
+  // retrieves lesson data when the vue application is created
+  created() {
+    this.fetchData();
+  },
   computed: {
     // sorts lessons according to selected attribute and order
     sortedLessons() {
@@ -162,6 +75,18 @@ const app = createApp({
   },
 
   methods: {
+    // retrieves lesson data from the backend server
+    async fetchData() {
+      // stores the backend server address
+      const url = "http://localhost:3000/";
+
+      // sends a get request to retrieve the lessons
+      let response = await fetch(url);
+
+      // converts the json response and updates the lessons array
+      this.lessons = await response.json();
+    },
+
     // changes the page displayed by the application
     // page is the name of the view the user wants to open
     // updating currentpage makes vue display the selected view

@@ -96,9 +96,7 @@
 
             <!-- adds one lesson space to the shopping cart -->
             <!-- the button is disabled when no spaces remain -->
-            <!-- adds one lesson space to the shopping cart -->
-            <!-- disables the button when no spaces remain -->
-            <button
+           <button
               v-on:click="addToCart(lesson)"
               :disabled="!canAddToCart(lesson)"
             >
