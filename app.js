@@ -126,7 +126,8 @@ const app = createApp({
     // retrieves lesson data from the backend server
     async fetchData() {
       // stores the backend server address
-      const url = "http://localhost:3000/lessons";
+      const url =
+        "https://m01036513-after-school-club-backend.onrender.com/lessons";
 
       // sends a get request to retrieve the lessons
       let response = await fetch(url);
@@ -147,7 +148,9 @@ const app = createApp({
       }
 
       // creates the url using the entered search term
-      const url = "http://localhost:3000/search/" + encodeURIComponent(term);
+      const url =
+        "https://m01036513-after-school-club-backend.onrender.com/search/" +
+        encodeURIComponent(term);
 
       // sends a get request to the backend
       let response = await fetch(url);
@@ -259,7 +262,9 @@ const app = createApp({
       };
 
       // identifies the lesson using its mongodb document id
-      const url = "http://localhost:3000/lessons/" + lesson._id;
+      const url =
+        "https://m01036513-after-school-club-backend.onrender.com/lessons/" +
+        lesson._id;
 
       // defines how the updated lesson data is sent
       const options = {
@@ -292,7 +297,8 @@ const app = createApp({
         spaces: this.cart.length,
       };
       // stores backend order route
-      const url = "http://localhost:3000/orders";
+      const url =
+        "https://m01036513-after-school-club-backend.onrender.com/orders";
 
       // defines how order is sent to the backend
       const options = {
